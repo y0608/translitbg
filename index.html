@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Транслитерация по българския закон</title>
+  <meta name="description" content="Официална транслитерация по Закона за транслитерацията (2009), генератор на URL slug и обяснение на приложените правила.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <p class="eyebrow">Закон за транслитерацията · ДВ, бр. 19/2009</p>
+    <h1>Българска <span>транслитерация</span></h1>
+    <p class="lead">
+      Преобразувайте текст от кирилица на латиница по официалните правила — включително
+      <code>-ия → -ia</code> в края на думата и изключението <code>България → Bulgaria</code>.
+      Работи изцяло в браузъра.
+    </p>
+    <p class="joke-note">С евентуалните нови промени в закона трябва да сме готови да транслитерираме правилно!</p>
+  </header>
+
+  <main class="wrap">
+    <div class="mode-bar" role="group" aria-label="Посока">
+      <button type="button" data-dir="bg2lat" aria-pressed="true">Кирилица → Латиница</button>
+      <button type="button" data-dir="lat2bg" aria-pressed="false">Латиница → Кирилица (приблизително)</button>
+    </div>
+
+    <div class="panes">
+      <section class="pane">
+        <div class="pane-head">
+          <label for="source" id="source-label">Входен текст (кирилица)</label>
+          <div class="quick">
+            <button type="button" class="link-btn" id="btn-sample">Пример</button>
+            <button type="button" class="link-btn" id="btn-clear">Изчисти</button>
+          </div>
+        </div>
+        <textarea id="source" rows="5" placeholder="напр. София, Република България — Велико Търново, Щъркелово гнездо" autofocus></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <label for="output" id="output-label">Резултат (латиница)</label>
+          <button type="button" class="copy-btn" id="btn-copy">Копирай</button>
+        </div>
+        <textarea id="output" rows="5" readonly></textarea>
+      </section>
+    </div>
+
+    <p id="rev-note" class="note" hidden>
+      Обратната транслитерация е приблизителна: <code>a</code> може да е „а“ или „ъ“, а <code>y</code> — „й“ или „ь“.
+    </p>
+
+    <section id="dev-formats" class="formats">
+      <h2>За файлове, линкове и код</h2>
+      <div class="format-grid">
+        <div class="format-card">
+          <span class="format-name">URL slug</span>
+          <code id="out-slug">—</code>
+          <button type="button" class="copy-btn" data-copy-target="out-slug">Копирай</button>
+        </div>
+        <div class="format-card">
+          <span class="format-name">snake_case</span>
+          <code id="out-snake">—</code>
+          <button type="button" class="copy-btn" data-copy-target="out-snake">Копирай</button>
+        </div>
+        <div class="format-card">
+          <span class="format-name">camelCase</span>
+          <code id="out-camel">—</code>
+          <button type="button" class="copy-btn" data-copy-target="out-camel">Копирай</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules-section" class="rules" hidden>
+      <h2>Приложени правила върху текста</h2>
+      <ul id="rules-list"></ul>
+    </section>
+
+    <details class="table-wrap">
+      <summary>Пълна таблица по чл. 4 от Закона за транслитерацията</summary>
+      <div class="letter-grid" id="letter-grid"></div>
+    </details>
+  </main>
+
+  <footer class="wrap">
+    <p>Отворен код (<a href="LICENSE">GNU AGPL 3.0</a>). Без сървър и външни заявки. © 2026 <a href="https://yivanov.com">Yoan Ivanov</a>.</p>
+  </footer>
+</body>
+</html>
